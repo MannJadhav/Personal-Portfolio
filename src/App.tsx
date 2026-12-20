@@ -706,6 +706,19 @@ const App = () => {
           <div className="grid md:grid-cols-4 gap-5">
             <div className="md:col-span-2 p-8 rounded-[40px] bg-[#111114] border border-white/5 shadow-sm">
               <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-4">Education</h3>
+              <div className="mb-6 pb-6 border-b border-white/5">
+                <p className="text-xl font-bold mb-2 text-white">Master of Science, Software Engineering</p>
+                 <p className="text-slate-500 font-medium mb-4 text-sm">Arizona State University, Ira A. Fulton Schools of Engineering</p>
+                <div className="flex gap-10">
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 mb-1">GPA</p>
+                    <p className="text-lg font-black text-indigo-600">— / 4</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-black uppercase text-slate-400 mb-1">Graduation</p>
+                    <p className="text-lg font-black text-white">December 2028</p>
+                  </div>
+                </div>
               <p className="text-xl font-bold mb-2 text-white">Bachelor of Engineering, IT</p>
               <p className="text-slate-500 font-medium mb-4 text-sm">Mumbai University, Thakur College (TCET)</p>
               <div className="flex gap-10">
