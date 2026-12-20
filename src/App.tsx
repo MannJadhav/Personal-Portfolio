@@ -4,27 +4,16 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Github, 
-  Linkedin, 
-  Mail, 
-  ExternalLink, 
-  Code, 
-  Terminal, 
-  User, 
-  Cpu,
-  ChevronRight,
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  Terminal,
   Send,
-  Download,
-  BookOpen, 
-  Award,
   Globe,
-  Phone,
-  FileCheck,
   Zap,
-  Lightbulb,
   MapPin,
-  Layers,
   Building2,
   Trophy,
   Medal,
@@ -32,10 +21,8 @@ import {
   BrainCircuit,
   Microscope,
   ArrowUp,
-  Twitter,
   Instagram,
   Sparkles,
-  Database,
   Wrench,
   X,
   Users,
@@ -47,21 +34,42 @@ import {
   Menu
 } from 'lucide-react';
 
+interface AwardItem {
+  id: number;
+  type: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  icon: React.ReactNode;
+  buttonText: string;
+  style: 'light' | 'dark';
+  imageUrl?: string;
+  secondaryImageUrl?: string;
+  tertiaryImageUrl?: string;
+  link?: string;
+  hasDetails: boolean;
+  longDesc: string;
+  team?: string[];
+  mentor?: string;
+}
+
 const App = () => {
-  const [activeSection, setActiveSection] = useState('home');
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [selectedAward, setSelectedAward] = useState(null);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [selectedAward, setSelectedAward] = useState<AwardItem | null>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   // Form State
-  const [formStatus, setFormStatus] = useState('idle'); // idle, sending, success, error
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleFormSubmit = async (e) => {
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormStatus('sending');
 
@@ -83,17 +91,17 @@ const App = () => {
       } else {
         setFormStatus('error');
       }
-    } catch (error) {
+    } catch {
       setFormStatus('error');
     }
   };
 
-  const scrollToSection = (e, id) => {
+  const scrollToSection = (e: React.MouseEvent<HTMLElement> | null, id: string) => {
     if (e) e.preventDefault();
     setIsMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80; 
+      const offset = 80;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;
@@ -110,7 +118,7 @@ const App = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-      
+
       const sections = ['home', 'experience', 'achievements', 'projects', 'about', 'contact'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
@@ -163,27 +171,26 @@ const App = () => {
     {
       title: "Intelligent Prediction of Chronic Kidney Disease Progression Using Ensemble and Deep Learning Methods",
       journal: "IJARCCE, May 2025",
-      link: "https://ijarcce.com/papers/intelligent-prediction-of-ckd-progression-using-ensemble-and-deep-learning-methods/", 
+      link: "https://ijarcce.com/papers/intelligent-prediction-of-ckd-progression-using-ensemble-and-deep-learning-methods/",
       tags: ["Deep Learning", "HealthTech"]
     },
     {
       title: "Fraud Detection in Financial Transactions using Machine Learning",
       journal: "IC-ICN-2025, Feb 2025",
-      link: "https://www.researchgate.net/publication/401204164_Fraud_Detection_in_Financial_Transactions_using_Machine_Learning", 
+      link: "https://www.researchgate.net/publication/401204164_Fraud_Detection_in_Financial_Transactions_using_Machine_Learning",
       tags: ["Fintech", "ML Research"]
     }
   ];
 
-  
-  const awards = [
-   {
+  const awards: AwardItem[] = [
+    {
       id: 1,
       type: "Best Paper",
-      title: "\" Fraud Detection in Financial Transactions using Machine Learning\"",
+      title: "\"Fraud Detection in Financial Transactions using Machine Learning\"",
       subtitle: "TCET Mumbai | Feb'25",
       desc: "Research Excellence @ Multicon 2025. Recognized for innovative deep learning approaches in anomaly detection.",
       icon: <Trophy className="w-5 h-5" />,
-      buttonText: "Read Publication", 
+      buttonText: "Read Publication",
       style: "light",
       imageUrl: "https://lh3.googleusercontent.com/pw/AP1GczNRFNwACA2F51-Lmiu9rEMnOYF1cLzcjZKYw35iU2XbcL2xAVi8TA5b4ouLrX9hTB0KTfcuY3Pb5WnFK-vjKmnEJFOm1xnxHGECzvvibpBz9TPYYcyx1qC3ZHbl_rcexqXLNdaZPu5a_ss_DRm8kKwp1A=w1145-h859-s-no-gm",
       link: "https://www.researchgate.net/publication/401204164_Fraud_Detection_in_Financial_Transactions_using_Machine_Learning",
@@ -191,7 +198,7 @@ const App = () => {
       longDesc: `
         The paper "Fraud Detection in Financial Transactions using Machine Learning" was awarded Best Paper at the International Conference on Computer Networks (IC-ICN) 2025, held at Thakur College of Engineering and Technology (TCET), Mumbai. This recognition highlights the innovative application of machine learning techniques to identify and prevent fraudulent activities in financial transactions. The research presented novel approaches to anomaly detection, leveraging deep learning models to enhance accuracy and efficiency in fraud detection systems. The paper's contribution to the field of fintech and cybersecurity was acknowledged by experts in the domain, making it a significant milestone in my academic and research journey.
       `,
-      team : ["Mann Jadhav", "Isha Kondurkar"],
+      team: ["Mann Jadhav", "Isha Kondurkar"],
       secondaryImageUrl: "https://lh3.googleusercontent.com/pw/AP1GczOVKmYlup3GZlztRCtr2xa3wjHVz5msNYBzmCjI1KBGLMMnpfNQHFb70mU8K8n7YAKlfAHz8KuHSYIwmU-JKc6sPpt5z9iM-oiRv2GlMsMTPoT6WZ-o6r96i_YDcHngu8QhKIU2bsYeixdwJn4FBSJDkA=w641-h855-s-no-gm"
     },
     {
@@ -214,11 +221,11 @@ const App = () => {
         To develop a robust machine learning system using Voting Classification integrated with Random Forest to accurately detect and classify fake news.
 
         🧠 Tools & Technologies Used:
-        • Language: Python
-        • Libraries: scikit-learn, pandas, numpy, matplotlib, seaborn, NLTK, TF-IDF, Hugging Face, Langchain
-        • Environment: Jupyter Notebook, Google Colab
-        • Dataset: Liar, Liar Pants on Fire
-        • Deployment: Streamlit
+- Language: Python
+- Libraries: scikit-learn, pandas, numpy, matplotlib, seaborn, NLTK, TF-IDF, Hugging Face, Langchain
+- Environment: Jupyter Notebook, Google Colab
+- Dataset: Liar, Liar Pants on Fire
+- Deployment: Streamlit
 
         This achievement reflects our team’s dedication and collaboration. Huge thanks to our mentor Dr. Neha Patwari and my teammates Isha Kondurkar, Soham Khopkar, and Mohd Saif Dalkhaniya for their incredible efforts.
 
@@ -250,15 +257,15 @@ const App = () => {
 
         🔹 Our Solution:
         A dedicated referral portal that bridges this gap by enabling:
-        • Resume uploads with AI-driven keyword analysis
-        • Skill-based job filtering & AI Job Match Score
-        • Direct referral application system
-        • Admin/Alumni dashboard for verified postings
+- Resume uploads with AI-driven keyword analysis
+- Skill-based job filtering & AI Job Match Score
+- Direct referral application system
+- Admin/Alumni dashboard for verified postings
 
         💡 Impact:
-        • Juniors → Gain access to curated opportunities with higher chances of success.
-        • Alumni → Contribute back to their alma mater.
-        • Colleges → Strengthen placement stats and alumni networks.
+- Juniors → Gain access to curated opportunities with higher chances of success.
+- Alumni → Contribute back to their alma mater.
+- Colleges → Strengthen placement stats and alumni networks.
 
         🏆 Grateful to receive a Certificate of Recognition for our contribution and innovation in this hackathon.
       `,
@@ -275,7 +282,7 @@ const App = () => {
       icon: <Sparkles className="w-5 h-5" />,
       buttonText: "View Details",
       style: "light",
-      imageUrl: "https://lh3.googleusercontent.com/pw/AP1GczNBIQM7DA6_R94fDBzIz_OcVrqrYBc9EQmNDcMZKtO-eWJXiZalnIKzEhECAWi8c-nWk-0B3bLoehseCN3URp6rLPI6gtZc_OXSCzpIl_QMrqi4_9HePqxPH-pkFA2gCmOkaCrSQbkU9K_mdPTdEUL6RA=w1145-h859-s-no-gm", 
+      imageUrl: "https://lh3.googleusercontent.com/pw/AP1GczNBIQM7DA6_R94fDBzIz_OcVrqrYBc9EQmNDcMZKtO-eWJXiZalnIKzEhECAWi8c-nWk-0B3bLoehseCN3URp6rLPI6gtZc_OXSCzpIl_QMrqi4_9HePqxPH-pkFA2gCmOkaCrSQbkU9K_mdPTdEUL6RA=w1145-h859-s-no-gm",
       hasDetails: true,
       longDesc: `
         🚀 MumbaiHacks 2025
@@ -287,16 +294,16 @@ const App = () => {
         Misinformation is rarely a single isolated lie — it's a structural web of half-truths, omitted context, and related conspiracies. Current fact-checking tools provide binary True/False verdicts but fail to visualize the genealogy of a lie. Users lack a tool for "Deep Dive" forensics that visually branches out from a surface-level claim to explore root causes, related entities, and source credibility in a non-linear, intuitive map.
 
         Solution — Two Components:
-        1. The Shield Orion Browser Extension (In-Context Verification):
+1. The Shield Orion Browser Extension (In-Context Verification):
         Reads the active webpage (e.g., X/Twitter) to detect claims and generate confidence scores without disrupting the user's workflow. Provides immediate True/Misleading verdicts and cites primary sources directly in the sidebar.
 
-        2. The Deep Dive GraphChat (Structural Forensics):
+2. The Deep Dive GraphChat (Structural Forensics):
         Converts AI analysis into an interactive Knowledge Graph. Users branch out from a surface claim to visually explore its genealogy mapping connections between entities, court rulings, and statistical data in a unified view.
 
         Business Model:
-        • B2C Freemium (Orion Pro): Paid tier for unlimited graph depth, PDF exports, and advanced AI models. Target: Researchers, Students, Power Users.
-        • B2B SaaS (Orion for Newsrooms): Collaborative dashboard for journalism teams with shared graph workspaces. Target: Media Houses, NGOs.
-        • API Economy: Verification API for third-party integration and widget licensing.
+- B2C Freemium (Orion Pro): Paid tier for unlimited graph depth, PDF exports, and advanced AI models. Target: Researchers, Students, Power Users.
+- B2B SaaS (Orion for Newsrooms): Collaborative dashboard for journalism teams with shared graph workspaces. Target: Media Houses, NGOs.
+- API Economy: Verification API for third-party integration and widget licensing.
       `,
       team: ["Priyanka Gupta", "Dhruv Paste", "Ritish Jha"],
       mentor: "Mann Jadhav",
@@ -321,15 +328,15 @@ const App = () => {
         🛠️ Our solution to the problem was designed to help people find and access healthcare services efficiently. Such a system can incorporate various technologies and features to enhance the patient experience and streamline healthcare delivery, demonstrating our commitment. We made a Multi Platform application.
 
         ● Key aspects of our project:
-        1. User Friendly. 
-        2. Map base Hospitals locating system. 
-        3. Displaying Various Government health related Schemes and insurance.
-        4. Electronic Health Record (EHR).
+1. User Friendly.
+2. Map base Hospitals locating system.
+3. Displaying Various Government health related Schemes and insurance.
+4. Electronic Health Record (EHR).
 
-        ● Below are our innovations in this project, and it is still in the development process:
-        1. AI Chat Bot.
-        2. Real-time ambulance tracking. 
-        3. Web App.
+        ● Below are Our Innovation in this project and still it is under development process:
+1. AI Chat Bot.
+2. Real Time Ambulance tracking.
+3. Web App.
 
         It was truly a testament to the power of collaboration, as each team member brought their unique strengths to the table.
       `,
@@ -365,7 +372,7 @@ const App = () => {
 
   return (
     <div className="dark bg-[#0a0a0c] text-slate-200 transition-colors duration-500 min-h-screen font-sans selection:bg-indigo-500 selection:text-white">
-      
+
       {/* Navigation */}
       <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'py-3 backdrop-blur-xl bg-[#0a0a0c]/80 border-b border-white/5' : 'py-6 bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-8 flex justify-between items-center">
@@ -373,12 +380,12 @@ const App = () => {
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-black text-sm group-hover:rotate-12 transition-transform shadow-[0_4px_15px_rgba(79,70,229,0.4)]">MJ</div>
             <span className="text-sm font-black tracking-[0.25em] uppercase text-white group-hover:text-indigo-500 transition-colors">MANN JADHAV</span>
           </div>
-          
+
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-10">
             {['home', 'experience', 'achievements', 'projects', 'about', 'contact'].map((item) => (
-              <a 
-                key={item} 
+              <a
+                key={item}
                 href={`#${item}`}
                 onClick={(e) => scrollToSection(e, item)}
                 className={`text-[10px] font-bold tracking-[0.25em] uppercase transition-all hover:text-indigo-500 ${activeSection === item ? 'text-indigo-500' : 'text-slate-500'}`}
@@ -390,9 +397,9 @@ const App = () => {
 
           {/* Mobile Actions: Hamburger Toggle */}
           <div className="flex md:hidden items-center">
-             <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white p-1">
-               {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-             </button>
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-white p-1">
+              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
         </div>
 
@@ -400,8 +407,8 @@ const App = () => {
         <div className={`absolute top-full left-0 w-full bg-[#0a0a0c] border-b border-white/5 transition-all duration-300 overflow-hidden md:hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}>
           <div className="px-8 py-10 flex flex-col space-y-6">
             {['home', 'experience', 'achievements', 'projects', 'about', 'contact'].map((item) => (
-              <a 
-                key={item} 
+              <a
+                key={item}
                 href={`#${item}`}
                 onClick={(e) => scrollToSection(e, item)}
                 className={`text-xs font-black tracking-[0.3em] uppercase transition-all ${activeSection === item ? 'text-indigo-500' : 'text-slate-500'}`}
@@ -419,39 +426,37 @@ const App = () => {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
               <h1 className="text-4xl md:text-[56px] font-black leading-[1.1] tracking-tighter mb-8 text-white uppercase">
-                SOFTWARE <br/> ENGINEER <br/> <span className="text-indigo-600">& RESEARCHER.</span>
+                SOFTWARE <br /> ENGINEER <br /> <span className="text-indigo-600">& RESEARCHER.</span>
               </h1>
               <p className="text-lg text-slate-400 max-w-xl leading-relaxed mb-10 font-medium text-justify">
-               Software Engineer and Researcher. Recent IT graduate from the University of Mumbai specializing in high-performance web architecture and deep learning applications. Incoming MS in Software Engineering student at Arizona State University (Spring 2027).
+                Software Engineer and Researcher. Recent IT graduate from the University of Mumbai specializing in high-performance web architecture and deep learning applications. Incoming MS in Software Engineering student at Arizona State University (Spring 2027).
               </p>
-              
-              <div className="flex wrap gap-6">
+              <div className="flex flex-wrap gap-6">
                 <button onClick={(e) => scrollToSection(e, 'projects')} className="px-8 py-4 bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.2em] rounded-full hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/20">
                   Explore Work
                 </button>
               </div>
             </div>
-            
+
             <div className="lg:col-span-5 relative flex justify-center lg:block">
               <div className="relative group">
                 <div className="absolute inset-0 bg-indigo-600 rounded-[60px] rotate-6 group-hover:rotate-3 transition-transform opacity-10"></div>
                 <div className="relative aspect-[4/5] rounded-[60px] bg-[#151518] border border-white/5 overflow-hidden flex items-center justify-center">
-                   <img 
-                    src="https://lh3.googleusercontent.com/pw/AP1GczN1gC1v4cENGYOIkhgX9Ph-NiHaOw5t0vOm47nW_wmRNp350C1QwMOKjpRAWQcq4RRn_F20GxtcLIszckkUvci40d5e7RBaQcoUFMwQZhbO19gdB5Q9up4O7Oi6vvIPM7imwOVemJ5P424IsMALZGScVw=w1344-h796-s-no-gm" 
-                    alt="Mann Jadhav." 
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
-                   />
-                   <div className="absolute bottom-8 left-8 right-8 bg-black/50 backdrop-blur-xl p-5 rounded-3xl border border-white/10">
-                      <div className="flex justify-between items-center mb-1">
-                         <span className="text-[10px] font-black tracking-widest text-indigo-500 uppercase">Current Status</span>
-                         <div className="flex space-x-1">
-                           <div className="w-2 h-2 rounded-full bg-indigo-500"></div>
-                           <div className="w-2 h-2 rounded-full bg-indigo-300"></div>
-                         </div>
+                  <img
+                    src="https://lh3.googleusercontent.com/pw/AP1GczN1gC1v4cENGYOIkhgX9Ph-NiHaOw5t0vOm47nW_wmRNp350C1QwMOKjpRAWQcq4RRn_F20GxtcLIszckkUvci40d5e7RBaQcoUFMwQZhbO19gdB5Q9up4O7Oi6vvIPM7imwOVemJ5P424IsMALZGScVw=w1344-h796-s-no-gm"
+                    alt="Mann Jadhav"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
+                  />
+                  <div className="absolute bottom-8 left-8 right-8 bg-black/50 backdrop-blur-xl p-5 rounded-3xl border border-white/10">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-[10px] font-black tracking-widest text-indigo-500 uppercase">Current Status</span>
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-2 rounded-full bg-indigo-500"></div>
+                        <div className="w-2 h-2 rounded-full bg-indigo-300"></div>
                       </div>
-                      <p className="text-sm font-bold truncate tracking-tight text-white"><i>Open to software engineering roles.</i></p>
-                      <p className="text-[10px] text-slate-500 font-medium">Mumbai, India</p>
-                   </div>
+                    </div>
+                    <p className="text-sm font-bold truncate tracking-tight text-white">Incoming MS SE @ ASU (Spring '27).</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -510,12 +515,12 @@ const App = () => {
         <div className="relative">
           <div className="flex space-x-8 animate-scroll whitespace-nowrap hover:pause-scroll px-8 pb-4">
             {[...awards, ...awards].map((award, i) => (
-              <div 
-                key={`${award.id}-${i}`} 
+              <div
+                key={`${award.id}-${i}`}
                 onClick={() => award.hasDetails && setSelectedAward(award)}
                 className={`inline-block whitespace-normal w-[350px] md:w-[400px] p-8 md:p-10 rounded-[50px] border-2 transition-all hover:-translate-y-4 shadow-sm hover:shadow-2xl shrink-0 cursor-pointer
-                  ${award.style === 'dark' 
-                    ? 'bg-slate-900 text-white border-white/5' 
+                  ${award.style === 'dark'
+                    ? 'bg-slate-900 text-white border-white/5'
                     : 'bg-[#111114] text-white border-white/5'}`}
               >
                 <div className="flex items-center space-x-3 mb-6">
@@ -529,20 +534,20 @@ const App = () => {
 
                 <div className="relative aspect-[4/3] rounded-3xl bg-black/20 overflow-hidden mb-8 border border-white/5 flex items-center justify-center">
                   {award.imageUrl ? (
-                    <img 
-                      src={award.imageUrl} 
-                      alt={award.title} 
+                    <img
+                      src={award.imageUrl}
+                      alt={award.title}
                       className="w-full h-full object-cover"
-                      onError={(e) => { e.target.style.display = 'none'; }}
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
                     />
                   ) : null}
-                  
+
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0">
                     <Medal className="w-12 h-12 text-slate-400 opacity-20" />
                   </div>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6 z-10">
-                     <p className="text-white text-[10px] font-black uppercase tracking-widest">{award.subtitle}</p>
+                    <p className="text-white text-[10px] font-black uppercase tracking-widest">{award.subtitle}</p>
                   </div>
                 </div>
 
@@ -551,19 +556,20 @@ const App = () => {
                   <p className="text-sm leading-relaxed mb-8 font-medium text-slate-400 text-justify">
                     {award.desc}
                   </p>
-                  <a 
-                    href={award.hasDetails ? undefined : award.link} 
+                  <a
+                    href={award.hasDetails ? undefined : award.link}
                     target={award.hasDetails ? undefined : "_blank"}
                     rel={award.hasDetails ? undefined : "noopener noreferrer"}
                     onClick={(e) => {
-                      if(award.hasDetails) {
+                      if (award.hasDetails) {
                         e.preventDefault();
+                        e.stopPropagation();
                         setSelectedAward(award);
                       }
                     }}
                     className={`mt-auto py-4 text-[10px] font-black uppercase tracking-widest rounded-2xl transition-all shadow-lg text-center
-                    ${award.style === 'dark' 
-                      ? 'bg-white text-slate-900 hover:bg-indigo-100' 
+                    ${award.style === 'dark'
+                      ? 'bg-white text-slate-900 hover:bg-indigo-100'
                       : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-500/20'}`}
                   >
                     {award.buttonText}
@@ -577,12 +583,12 @@ const App = () => {
         {/* Details Modal */}
         {selectedAward && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
-            <div 
+            <div
               className="absolute inset-0 bg-[#0a0a0c]/90 backdrop-blur-md"
               onClick={() => setSelectedAward(null)}
             ></div>
             <div className="relative bg-[#111114] w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[40px] border border-white/5 shadow-2xl">
-              <button 
+              <button
                 onClick={() => setSelectedAward(null)}
                 className="absolute top-8 right-8 p-2 rounded-full bg-white/5 hover:bg-indigo-600 hover:text-white transition-all z-10"
               >
@@ -594,7 +600,7 @@ const App = () => {
                   <div className="text-indigo-500">{selectedAward.icon}</div>
                   <span className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-500">{selectedAward.type}</span>
                 </div>
-                
+
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-white mb-2 leading-tight text-justify">
                   {selectedAward.title}
                 </h2>
@@ -611,9 +617,9 @@ const App = () => {
                     </div>
                     {selectedAward.link && selectedAward.link !== '#' && (
                       <div className="mt-12">
-                        <a 
-                          href={selectedAward.link} 
-                          target="_blank" 
+                        <a
+                          href={selectedAward.link}
+                          target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center space-x-3 px-8 py-4 bg-indigo-600 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/20"
                         >
@@ -638,32 +644,34 @@ const App = () => {
                           </li>
                         ))}
                       </ul>
-                      
-                      <div className="mt-8 pt-8 border-t border-white/5">
-                        <div className="flex items-center space-x-3 mb-4">
-                          <Target className="w-5 h-5 text-indigo-500" />
-                          <h4 className="text-[10px] font-black uppercase tracking-widest text-white">Leadership / Mentor</h4>
+
+                      {selectedAward.mentor && (
+                        <div className="mt-8 pt-8 border-t border-white/5">
+                          <div className="flex items-center space-x-3 mb-4">
+                            <Target className="w-5 h-5 text-indigo-500" />
+                            <h4 className="text-[10px] font-black uppercase tracking-widest text-white">Leadership / Mentor</h4>
+                          </div>
+                          <p className="text-sm font-bold">{selectedAward.mentor}</p>
                         </div>
-                        <p className="text-sm font-bold">{selectedAward.mentor}</p>
-                      </div>
+                      )}
                     </div>
 
                     <div className="space-y-4">
-                        {selectedAward.imageUrl && (
-                          <div className="rounded-3xl overflow-hidden border border-white/5">
-                            <img src={selectedAward.imageUrl} alt="Project primary" className="w-full h-auto" />
-                          </div>
-                        )}
-                        {selectedAward.secondaryImageUrl && (
-                          <div className="rounded-3xl overflow-hidden border border-white/5">
-                            <img src={selectedAward.secondaryImageUrl} alt="Project secondary" className="w-full h-auto" />
-                          </div>
-                        )}
-                        {selectedAward.tertiaryImageUrl && (
-                          <div className="rounded-3xl overflow-hidden border border-white/5">
-                            <img src={selectedAward.tertiaryImageUrl} alt="Project tertiary" className="w-full h-auto" />
-                          </div>
-                        )}
+                      {selectedAward.imageUrl && (
+                        <div className="rounded-3xl overflow-hidden border border-white/5">
+                          <img src={selectedAward.imageUrl} alt="Project primary" className="w-full h-auto" />
+                        </div>
+                      )}
+                      {selectedAward.secondaryImageUrl && (
+                        <div className="rounded-3xl overflow-hidden border border-white/5">
+                          <img src={selectedAward.secondaryImageUrl} alt="Project secondary" className="w-full h-auto" />
+                        </div>
+                      )}
+                      {selectedAward.tertiaryImageUrl && (
+                        <div className="rounded-3xl overflow-hidden border border-white/5">
+                          <img src={selectedAward.tertiaryImageUrl} alt="Project tertiary" className="w-full h-auto" />
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -708,7 +716,7 @@ const App = () => {
               <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-4">Education</h3>
               <div className="mb-6 pb-6 border-b border-white/5">
                 <p className="text-xl font-bold mb-2 text-white">Master of Science, Software Engineering</p>
-                 <p className="text-slate-500 font-medium mb-4 text-sm">Arizona State University, Ira A. Fulton Schools of Engineering</p>
+                <p className="text-slate-500 font-medium mb-4 text-sm">Arizona State University, Ira A. Fulton Schools of Engineering</p>
                 <div className="flex gap-10">
                   <div>
                     <p className="text-[10px] font-black uppercase text-slate-400 mb-1">GPA</p>
@@ -719,6 +727,7 @@ const App = () => {
                     <p className="text-lg font-black text-white">December 2028</p>
                   </div>
                 </div>
+              </div>
               <p className="text-xl font-bold mb-2 text-white">Bachelor of Engineering, IT</p>
               <p className="text-slate-500 font-medium mb-4 text-sm">Mumbai University, Thakur College (TCET)</p>
               <div className="flex gap-10">
@@ -737,95 +746,95 @@ const App = () => {
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] opacity-60 mb-3 text-white">Leadership</h4>
               <h3 className="text-xl font-black mb-3">Founder & Chairperson @ TechCatalyst SIG</h3>
               <p className="text-xs opacity-80 leading-relaxed font-medium text-justify">Mentoring junior teams for national hackathons and organizing technical workshops in AI/ML, IoT & Software Development.</p>
-              <b><h6>June'24 - June'25</h6></b>
+              <h6 className="font-bold mt-2">June'24 - June'25</h6>
             </div>
 
             <div className="md:col-span-2 p-8 rounded-[40px] bg-[#111114] border border-white/5 shadow-sm">
-               <div className="flex items-center space-x-3 mb-4">
-                  <BrainCircuit className="w-5 h-5 text-indigo-500" />
-                  <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Artificial Intelligence</h3>
-               </div>
-               <div className="flex flex-wrap gap-2">
-                 {aiStack.map((skill, i) => (
-                   <span key={i} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
-                     {skill}
-                   </span>
-                 ))}
-               </div>
+              <div className="flex items-center space-x-3 mb-4">
+                <BrainCircuit className="w-5 h-5 text-indigo-500" />
+                <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Artificial Intelligence</h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {aiStack.map((skill, i) => (
+                  <span key={i} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="md:col-span-2 p-8 rounded-[40px] bg-[#111114] border border-white/5 shadow-sm">
-               <div className="flex items-center space-x-3 mb-4">
-                  <Microscope className="w-5 h-5 text-indigo-500" />
-                  <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Research Publications</h3>
-               </div>
-               <div className="space-y-3">
-                 {researchPapers.map((paper, i) => (
-                   <a 
-                    key={i} 
-                    href={paper.link} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+              <div className="flex items-center space-x-3 mb-4">
+                <Microscope className="w-5 h-5 text-indigo-500" />
+                <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Research Publications</h3>
+              </div>
+              <div className="space-y-3">
+                {researchPapers.map((paper, i) => (
+                  <a
+                    key={i}
+                    href={paper.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="block group p-3 rounded-2xl bg-black/20 border border-transparent hover:border-indigo-500/50 transition-all"
-                   >
-                     <div className="flex justify-between items-start mb-1">
-                        <p className="text-[11px] font-bold text-white leading-tight group-hover:text-indigo-500 transition-colors text-justify">{paper.title}</p>
-                        <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-indigo-500 shrink-0 mt-1 ml-2" />
-                     </div>
-                     <p className="text-[9px] text-slate-500 font-medium">{paper.journal}</p>
-                   </a>
-                 ))}
-               </div>
+                  >
+                    <div className="flex justify-between items-start mb-1">
+                      <p className="text-[11px] font-bold text-white leading-tight group-hover:text-indigo-500 transition-colors text-justify">{paper.title}</p>
+                      <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-indigo-500 shrink-0 mt-1 ml-2" />
+                    </div>
+                    <p className="text-[9px] text-slate-500 font-medium">{paper.journal}</p>
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Technical Skills Card */}
             <div className="md:col-span-4 p-8 rounded-[40px] bg-[#111114] border border-white/5 shadow-sm">
-               <div className="flex items-center space-x-3 mb-8">
-                  <Wrench className="w-5 h-5 text-indigo-500" />
-                  <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Technical Skills</h3>
-               </div>
-               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
-                 <div>
-                   <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Languages</p>
-                   <div className="flex flex-wrap gap-2">
-                     {techSkills.languages.map((s, idx) => (
-                       <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
-                         {s}
-                       </span>
-                     ))}
-                   </div>
-                 </div>
-                 <div>
-                   <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Frameworks</p>
-                   <div className="flex flex-wrap gap-2">
-                     {techSkills.frameworks.map((s, idx) => (
-                       <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
-                         {s}
-                       </span>
-                     ))}
-                   </div>
-                 </div>
-                 <div>
-                   <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Databases</p>
-                   <div className="flex flex-wrap gap-2">
-                     {techSkills.databases.map((s, idx) => (
-                       <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
-                         {s}
-                       </span>
-                     ))}
-                   </div>
-                 </div>
-                 <div>
-                   <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Developer Tools</p>
-                   <div className="flex flex-wrap gap-2">
-                     {techSkills.tools.map((s, idx) => (
-                       <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
-                         {s}
-                       </span>
-                     ))}
-                   </div>
-                 </div>
-               </div>
+              <div className="flex items-center space-x-3 mb-8">
+                <Wrench className="w-5 h-5 text-indigo-500" />
+                <h3 className="text-xs font-black text-indigo-500 uppercase tracking-widest">Technical Skills</h3>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div>
+                  <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Languages</p>
+                  <div className="flex flex-wrap gap-2">
+                    {techSkills.languages.map((s, idx) => (
+                      <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Frameworks</p>
+                  <div className="flex flex-wrap gap-2">
+                    {techSkills.frameworks.map((s, idx) => (
+                      <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Databases</p>
+                  <div className="flex flex-wrap gap-2">
+                    {techSkills.databases.map((s, idx) => (
+                      <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-slate-500 mb-4 tracking-[0.2em]">Developer Tools</p>
+                  <div className="flex flex-wrap gap-2">
+                    {techSkills.tools.map((s, idx) => (
+                      <span key={idx} className="px-4 py-2 rounded-2xl bg-black/40 text-[10px] font-bold border border-white/5 hover:border-indigo-500/50 transition-all text-white">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -835,17 +844,17 @@ const App = () => {
       <section id="contact" className="py-20 px-8">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
           <div>
-            <h2 className="text-5xl font-black tracking-tighter mb-8 text-white uppercase leading-none">Get In <br/> Touch.</h2>
+            <h2 className="text-5xl font-black tracking-tighter mb-8 text-white uppercase leading-none">Get In <br /> Touch.</h2>
             <div className="space-y-8">
               <div className="flex items-center space-x-5 group cursor-pointer">
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white transition-all"><Mail className="w-5 h-5"/></div>
+                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white transition-all"><Mail className="w-5 h-5" /></div>
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Email</p>
                   <p className="text-lg font-bold text-white">jadhavmann.mj@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center space-x-5 group cursor-pointer">
-                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white transition-all"><MapPin className="w-5 h-5"/></div>
+                <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white transition-all"><MapPin className="w-5 h-5" /></div>
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Base</p>
                   <p className="text-lg font-bold text-white">Tempe, Arizona - USA</p>
@@ -855,65 +864,65 @@ const App = () => {
           </div>
           <div className="bg-[#111114] p-10 rounded-[50px] border border-white/5 shadow-sm">
             <form className="space-y-6" onSubmit={handleFormSubmit}>
-               <div className="grid md:grid-cols-2 gap-6">
-                 <div className="space-y-2">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Your Name</label>
-                   <input 
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Your Name</label>
+                  <input
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all" 
-                    placeholder="John Doe" 
-                   />
-                 </div>
-                 <div className="space-y-2">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email</label>
-                   <input 
+                    className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all"
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Email</label>
+                  <input
                     name="email"
                     type="email"
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all" 
-                    placeholder="john@company.com" 
-                   />
-                 </div>
-               </div>
-               <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Message (Optional)</label>
-                  <textarea 
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    rows="3"
-                    className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all resize-none" 
-                    placeholder="Write your message here..."
+                    className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all"
+                    placeholder="john@company.com"
                   />
-               </div>
-               <button 
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Message (Optional)</label>
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={3}
+                  className="w-full bg-black/40 border-none rounded-2xl px-5 py-3 text-sm font-bold focus:ring-2 focus:ring-indigo-500 transition-all resize-none"
+                  placeholder="Write your message here..."
+                />
+              </div>
+              <button
                 type="submit"
                 disabled={formStatus === 'sending'}
                 className={`w-full py-4 text-white text-xs font-black uppercase tracking-[0.2em] rounded-2xl transition-all shadow-xl active:scale-95 flex items-center justify-center space-x-3
                   ${formStatus === 'success' ? 'bg-green-600 shadow-green-500/20' : 'bg-indigo-600 shadow-indigo-500/20 hover:bg-indigo-700'}`}
-               >
-                 {formStatus === 'sending' ? (
-                   <Loader2 className="w-4 h-4 animate-spin" />
-                 ) : formStatus === 'success' ? (
-                   <>
+              >
+                {formStatus === 'sending' ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : formStatus === 'success' ? (
+                  <>
                     <span>Sent Successfully</span>
                     <CheckCircle2 className="w-4 h-4" />
-                   </>
-                 ) : (
-                   <>
+                  </>
+                ) : (
+                  <>
                     <span>Dispatch Message</span>
                     <Send className="w-4 h-4" />
-                   </>
-                 )}
-               </button>
-               {formStatus === 'error' && (
-                 <p className="text-xs text-red-500 font-bold text-center mt-2">Failed to send. Please try again or email directly.</p>
-               )}
+                  </>
+                )}
+              </button>
+              {formStatus === 'error' && (
+                <p className="text-xs text-red-500 font-bold text-center mt-2">Failed to send. Please try again or email directly.</p>
+              )}
             </form>
           </div>
         </div>
@@ -925,14 +934,14 @@ const App = () => {
           <div className="grid lg:grid-cols-2 gap-12 mb-16 items-end">
             <div>
               <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white uppercase mb-6 leading-none">
-                Let's Build <br/> The Future.
+                Let's Build <br /> The Future.
               </h2>
               <p className="text-slate-400 text-base max-w-md font-medium leading-relaxed">
                 Currently open to industrial project collaborations and deep learning research opportunities.
               </p>
             </div>
             <div className="flex flex-col items-start lg:items-end space-y-5">
-              <button 
+              <button
                 onClick={(e) => scrollToSection(e, 'contact')}
                 className="group flex items-center space-x-4 px-8 py-5 bg-indigo-600 text-white rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-indigo-700 transition-all shadow-2xl shadow-indigo-500/20"
               >
@@ -941,14 +950,14 @@ const App = () => {
               </button>
               <div className="flex space-x-3">
                 {[
-                  { icon: <Linkedin className="w-4 h-4"/>, link: "https://www.linkedin.com/in/mannjadhav2001/", name: "LinkedIn" },
-                  { icon: <Github className="w-4 h-4"/>, link: "https://github.com/MannJadhav", name: "GitHub" },
-                  { icon: <Instagram className="w-4 h-4"/>, link: "https://www.instagram.com/theoptimisticguy__", name: "Instagram" }
+                  { icon: <Linkedin className="w-4 h-4" />, link: "https://www.linkedin.com/in/mannjadhav2001/", name: "LinkedIn" },
+                  { icon: <Github className="w-4 h-4" />, link: "https://github.com/MannJadhav", name: "GitHub" },
+                  { icon: <Instagram className="w-4 h-4" />, link: "https://www.instagram.com/theoptimisticguy__", name: "Instagram" }
                 ].map((social) => (
-                  <a 
-                    key={social.name} 
-                    href={social.link} 
-                    target="_blank" 
+                  <a
+                    key={social.name}
+                    href={social.link}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-slate-500 hover:text-indigo-500 hover:border-indigo-500/50 hover:bg-indigo-500/5 transition-all"
                     title={social.name}
@@ -991,7 +1000,7 @@ const App = () => {
           </div>
 
           <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5">
-            <button 
+            <button
               onClick={(e) => scrollToSection(e, 'home')}
               className="flex items-center space-x-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-white transition-colors group"
             >
