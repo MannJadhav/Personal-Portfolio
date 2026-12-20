@@ -422,7 +422,8 @@ const App = () => {
                 SOFTWARE <br/> ENGINEER <br/> <span className="text-indigo-600">& RESEARCHER.</span>
               </h1>
               <p className="text-lg text-slate-400 max-w-xl leading-relaxed mb-10 font-medium text-justify">
-               Software Engineer and Researcher. Recent IT graduate from the University of Mumbai specializing in high-performance web architecture and deep learning applications.
+               Software Engineer and Researcher. Recent IT graduate from the University of Mumbai specializing in high-performance web architecture and deep learning applications. Incoming MS in Software Engineering student at Arizona State University (Spring 2027).
+              </p>
               </p>
               <div className="flex wrap gap-6">
                 <button onClick={(e) => scrollToSection(e, 'projects')} className="px-8 py-4 bg-indigo-600 text-white text-xs font-black uppercase tracking-[0.2em] rounded-full hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-500/20">
@@ -834,7 +835,7 @@ const App = () => {
                 <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-indigo-500 group-hover:bg-indigo-500 group-hover:text-white transition-all"><MapPin className="w-5 h-5"/></div>
                 <div>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Base</p>
-                  <p className="text-lg font-bold text-white">Mumbai, India</p>
+                  <p className="text-lg font-bold text-white">Tempe, Arizona - USA</p>
                 </div>
               </div>
             </div>
@@ -953,7 +954,7 @@ const App = () => {
                 <span className="text-[10px] font-black tracking-widest uppercase text-white">Mann Jadhav</span>
               </div>
               <p className="text-[10px] font-medium text-slate-500 leading-relaxed uppercase tracking-widest">
-                Software Engineer & ML Researcher based in Mumbai. Specializing in high-performance web systems and intelligence.
+                Software Engineer & ML Researcher based in Tempe, Arizona. Specializing in high-performance web systems and intelligence.
               </p>
             </div>
             <div>
