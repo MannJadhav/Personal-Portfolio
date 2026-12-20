@@ -952,7 +952,7 @@ const App = () => {
                 {[
                   { icon: <Linkedin className="w-4 h-4" />, link: "https://www.linkedin.com/in/mannjadhav2001/", name: "LinkedIn" },
                   { icon: <Github className="w-4 h-4" />, link: "https://github.com/MannJadhav", name: "GitHub" },
-                  { icon: <Instagram className="w-4 h-4" />, link: "https://www.instagram.com/theoptimisticguy__", name: "Instagram" }
+                  { icon: <Instagram className="w-4 h-4" />, link: "https://www.instagram.com/heyitsmann__", name: "Instagram" }
                 ].map((social) => (
                   <a
                     key={social.name}
