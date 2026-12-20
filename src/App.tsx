@@ -970,8 +970,8 @@ const App = () => {
             <div>
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-indigo-500 mb-6">Base</h4>
               <div className="space-y-2 text-[10px] font-bold text-slate-400">
-                <p>Thakur College of Engineering & Tech</p>
-                <p>Kandivali, Mumbai - 400101</p>
+                <p>Arizona State University</p>
+                <p>1151 S Forest Ave, Tempe, AZ, United States</p>
                 <p className="text-indigo-600 mt-3">jadhavmann.mj@gmail.com</p>
               </div>
             </div>
